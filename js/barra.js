@@ -57,7 +57,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.rv-grupo, .rv:not(.heroA .rv)').forEach(el => io.observe(el));
 
 /* ---------- barra + sello fijo después del hero ---------- */
-const hero = $('.heroA'), barra = $('.barra'), fijo = $('.sello--fijo');
+const hero = $('.heroA'), barra = $('.barra'), fijo = { classList: { toggle() {} } };
 const vis = { hero: true, noches: false, wow: false };
 const pintaFijo = () => { barra.classList.toggle('ver', !vis.hero); fijo.classList.toggle('ver', !vis.hero && !vis.noches && !(celu && vis.wow)); };
 new IntersectionObserver(([e]) => { vis.hero = e.isIntersecting; pintaFijo(); }, { threshold: .02 }).observe(hero);
@@ -103,8 +103,16 @@ if ($('.heroA')) {
     W = 1000; H = Math.round(1000 * r.height / r.width);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     [img, img2, carg].forEach(e => { e.setAttribute('width', W); e.setAttribute('height', H); });
-    $('.contorno text', svg).setAttribute('font-size', (celu ? 13.5 : 15) * 1000 / r.width);
+    const tx = $('.contorno text', svg), tp = $('textPath', tx);
+    tx.style.fontSize = ((celu ? 13 : 15) * 1000 / r.width) + 'px';
+    tp.textContent = celu ? 'A 250 M DE PLAYA MONTOYA · ABIERTO TODO EL AÑO' : 'ESPACIOS RENOVADOS · A 250 M DE PLAYA MONTOYA · ABIERTO TODO EL AÑO';
     dibujar(A);
+    // que el texto arranque después del sello (nunca pasa por debajo)
+    const se = $('.sello', caja).getBoundingClientRect(), k = 1000 / r.width;
+    const sc = [(se.left + se.width / 2 - r.left) * k, (se.top + se.height / 2 - r.top) * k], sr = se.width / 2 * k + 30 * k;
+    const L = cont.getTotalLength(); let fin = 0;
+    for (let l = 0; l < L * .5; l += L / 300) { const p = cont.getPointAtLength(l); if (Math.hypot(p.x - sc[0], p.y - sc[1]) < sr) fin = l; }
+    tp.setAttribute('startOffset', ((fin ? fin + 110 * k : L * .02) / L * 100).toFixed(1) + '%');
   }
   function dibujar(rs) { clip.firstElementChild.setAttribute('d', camino(rs)); cont.setAttribute('d', camino(rs, 1.055)); }
   medir(); addEventListener('resize', medir, { passive: true });
@@ -147,7 +155,7 @@ if ($('.heroA')) {
   }
   img.addEventListener('load', () => carg.style.opacity = 0);
   if (img.complete || 1) setTimeout(() => carg.style.opacity = 0, 400);
-  arrancarHero = () => { loop(); if (!reduce) setInterval(() => { if (viendo) cambiar(); }, 6000); };
+  arrancarHero = () => { setTimeout(medir, 1300); loop(); if (!reduce) setInterval(() => { if (viendo) cambiar(); }, 6000); };
 }
 
 /* ---------- WOW: la caracola ---------- */
@@ -296,6 +304,7 @@ const visor = (() => {
     arr = null;
   });
   pista.addEventListener('pointercancel', () => { if (arr) arr.f.classList.remove('mueve'); arr = null; });
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) $('.ayuda-z', v).textContent = 'Hacé clic en la foto para acercar';
   function abrir(lista, i = 0) {
     pista.innerHTML = '';
     figs = lista.map(it => { const f = document.createElement('figure'); const im = document.createElement('img'); im.dataset.src = it.src; im.alt = it.alt || ''; im.draggable = false; if (it.w) { im.width = it.w; im.height = it.h; } f.appendChild(im); pista.appendChild(f); return f; });
@@ -324,7 +333,7 @@ $$('.hab').forEach(h => {
   const c = $('[data-carru]', h), num = $('.cuenta-f b', c);
   const api = carrusel(c, i => { num.textContent = i + 1; });
   api.figs.forEach(f => { const im = f.querySelector('img'); const ok = () => f.classList.add('ok'); if (im.complete && im.naturalWidth) ok(); else im.addEventListener('load', ok); });
-  const lista = api.figs.map(f => { const im = f.querySelector('img'); return { src: im.getAttribute('src').replace('-c.webp', '.webp'), alt: im.alt, w: im.width, h: im.height }; });
+  const lista = api.figs.map(f => { const im = f.querySelector('img'); return { src: im.getAttribute('src').replace('-c.webp', '.webp'), alt: im.alt, w: +im.getAttribute('width'), h: +im.getAttribute('height') }; });
   api.pista.addEventListener('click', () => visor?.abrir(lista, api.actual()));
   $('[data-visor]', h).addEventListener('click', () => visor?.abrir(lista, api.actual()));
 });
@@ -410,7 +419,7 @@ $$('.hab').forEach(h => {
     const fe = $('.fechas', sec);
     if (lleg && sal) fe.innerHTML = `${fmt(lleg)} → ${fmt(sal)}<br>${pl(n, 'noche', 'noches')} · ${pl(pers, 'persona', 'personas')}`;
     else fe.textContent = lleg ? `${fmt(lleg)} → ¿salida?` : 'Elegí llegada y salida';
-    $('.l-h', sec).textContent = `${NOMBRES[hab]} · ${pl(n, 'noche', 'noches')}`;
+    $('.l-h', sec).textContent = n ? `${NOMBRES[hab]} · ${pl(n, 'noche', 'noches')}` : NOMBRES[hab];
     $('.t', sec).textContent = n ? `USD [TARIFA] × ${n}` : '—';
     const wa = $('#wa', sec);
     if (n) {

@@ -88,7 +88,7 @@ a{color:inherit}
 .piedra svg.p{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .piedra .contorno text{font:400 15px var(--fL);letter-spacing:.34em;fill:var(--tinta);font-weight:700}
 .piedra .cargando{fill:var(--arena2)}
-.piedra .chica{position:absolute;left:-1%;bottom:-2%;width:clamp(118px,17vw,250px);aspect-ratio:1.12;overflow:visible}
+.piedra .chica{position:absolute;left:-1%;top:-3%;width:clamp(118px,17vw,250px);aspect-ratio:1.12;overflow:visible}
 .piedra .sello{position:absolute;right:3%;top:-2%;--s:clamp(104px,11vw,150px)}
 .heroA__txt{text-align:center;display:grid;justify-items:center;gap:6px}
 .heroA h1{font:400 clamp(34px,4.6vw,66px)/1.14 var(--fT);margin:0;letter-spacing:-.01em;text-wrap:balance}
@@ -369,3 +369,12 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .casa .kicker,.casa .cab p{color:var(--tinta)}
 @media (max-width:767px){.wow__cab p{min-height:4.95em}}
 .cab h2,.wow h2{padding-top:.16em}
+
+/* revisión */
+.visor figure img{width:auto;height:auto}
+.mosaico .mas{background:rgba(51,64,90,.72)}
+.total span{white-space:nowrap}
+@media (max-width:767px){.resumen .fechas{font-size:21px}.total b{font-size:21px}}
+@media (min-width:1181px){.ficha{right:-230px;bottom:8%}}
+@media (max-width:767px){.total{flex-direction:column;align-items:flex-start;gap:4px}.total b{white-space:nowrap;text-align:left}}
+.lineas span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:767px){.lineas{font-size:15px}}
