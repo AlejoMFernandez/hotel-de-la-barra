@@ -1,4 +1,4 @@
-@font-face{font-family:'Gilda';src:url(../fonts/gilda.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Prata';src:url(../fonts/prata.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Poiret';src:url(../fonts/poiret.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Albert';src:url(../fonts/albert-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Albert';src:url(../fonts/albert-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
@@ -8,7 +8,7 @@
   --arena:#D7C8B3; --arena2:#E8DECF; --cal:#FBF8F2; --tinta:#33405A; --tinta2:#475875;
   --mostaza:#E6C98A; --mar:#4F7390;
   --pad:clamp(20px,4.6vw,76px); --aire:clamp(72px,10vw,150px);
-  --fT:'Gilda',Georgia,serif; --fL:'Poiret','Albert',sans-serif; --fB:'Albert',system-ui,sans-serif;
+  --fT:'Prata',Georgia,serif; --fL:'Poiret','Albert',sans-serif; --fB:'Albert',system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
