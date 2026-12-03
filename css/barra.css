@@ -378,3 +378,6 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media (min-width:1181px){.ficha{right:-230px;bottom:8%}}
 @media (max-width:767px){.total{flex-direction:column;align-items:flex-start;gap:4px}.total b{white-space:nowrap;text-align:left}}
 .lineas span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:767px){.lineas{font-size:15px}}
+
+.visor figure{height:100%;box-sizing:border-box}
+.visor figure img{max-height:var(--alto-v,calc(100dvh - 170px));max-width:100%;width:auto;height:auto}

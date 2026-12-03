@@ -310,7 +310,8 @@ const visor = (() => {
     figs = lista.map(it => { const f = document.createElement('figure'); const im = document.createElement('img'); im.dataset.src = it.src; im.alt = it.alt || ''; im.draggable = false; if (it.w) { im.width = it.w; im.height = it.h; } f.appendChild(im); pista.appendChild(f); return f; });
     tot.textContent = figs.length; num.textContent = i + 1; cur = i;
     v.hidden = false; ySc = scrollY; document.documentElement.style.scrollBehavior = 'auto'; document.body.style.cssText = `position:fixed;top:-${ySc}px;left:0;right:0`; abierto = true;
-    requestAnimationFrame(() => { v.classList.add('on'); [i - 1, i, i + 1].forEach(cargar); pista.scrollLeft = i * pista.clientWidth; $('.cerrar', v).focus(); });
+    const medirV = () => v.style.setProperty('--alto-v', pista.clientHeight + 'px');
+    requestAnimationFrame(() => { medirV(); v.classList.add('on'); [i - 1, i, i + 1].forEach(cargar); pista.scrollLeft = i * pista.clientWidth; $('.cerrar', v).focus(); });
   }
   function cerrar(destino) {
     if (!abierto) return; abierto = false; sinZoom();
@@ -323,7 +324,7 @@ const visor = (() => {
   $('.fl.der', v).addEventListener('click', () => ir(cur + 1));
   v.addEventListener('click', e => { const el = document.elementFromPoint(e.clientX, e.clientY); if (!el || el.tagName === 'IMG' || el.closest('button, a, span')) return; cerrar(); });
   document.addEventListener('keydown', e => { if (!abierto) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowRight') ir(cur + 1); if (e.key === 'ArrowLeft') ir(cur - 1); });
-  addEventListener('resize', () => { if (abierto) pista.scrollLeft = cur * pista.clientWidth; });
+  addEventListener('resize', () => { if (abierto) { v.style.setProperty('--alto-v', pista.clientHeight + 'px'); pista.scrollLeft = cur * pista.clientWidth; } });
   return { abrir };
 })();
 
